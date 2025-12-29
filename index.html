@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Advisor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <div class="glass-container">
+        <header>
+            <h1><i class="fa-solid fa-clipboard-check"></i> Task Advisor</h1>
+            <p>Your personal performance coaching AI (Simulated)</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Enter a new task...">
+                <select id="categoryInput">
+                    <option value="Exercise">Exercise</option>
+                    <option value="Study">Study</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Work">Work</option>
+                    <option value="Other">Other</option>
+                </select>
+                <button onclick="addTask()"><i class="fa-solid fa-plus"></i></button>
+            </div>
+        </section>
+
+        <section class="tasks-section">
+            <h2>Today's Tasks</h2>
+            <ul id="taskList" class="task-list">
+                <!-- Tasks will appear here -->
+            </ul>
+        </section>
+
+        <section class="action-section">
+            <button class="analyze-btn" onclick="generateFeedback()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Get Advice & Analysis
+            </button>
+        </section>
+
+        <section id="advisorSection" class="advisor-section hidden">
+            <div class="glass-card result-card">
+                <div class="stars-container" id="starsContainer">
+                    <!-- Stars injected here -->
+                </div>
+                <h3>Performance Analysis</h3>
+                <div id="adviceContainer" class="advice-list">
+                    <!-- Specific advice injected here -->
+                </div>
+                <div class="motivational-message">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <span id="motivationalText">Keep pushing!</span>
+                    <i class="fa-solid fa-quote-right card-quote-right"></i>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

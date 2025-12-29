@@ -1,0 +1,321 @@
+/* CSS Variables & Reset */
+:root {
+    --primary-color: rgba(255, 255, 255, 0.2);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+    --text-color: #ffffff;
+    --accent-color: #ffd700; /* Gold for stars */
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Animation Globes */
+.background-globes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.globe {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+.globe-1 {
+    width: 300px;
+    height: 300px;
+    background: #ff00cc;
+    top: 10%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.globe-2 {
+    width: 400px;
+    height: 400px;
+    background: #3333ff;
+    bottom: 10%;
+    right: 10%;
+    animation-delay: -5s;
+}
+
+.globe-3 {
+    width: 200px;
+    height: 200px;
+    background: #00ffcc;
+    top: 40%;
+    left: 40%;
+    animation-duration: 15s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(30px, 50px); }
+}
+
+/* Glass Container */
+.glass-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+header p {
+    font-weight: 300;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Input Section */
+.input-section {
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px;
+    border-radius: 12px;
+    border: var(--glass-border);
+}
+
+input[type="text"], select {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 1rem;
+    padding: 0.5rem;
+    font-family: var(--font-main);
+}
+
+input[type="text"] {
+    flex-grow: 1;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+select {
+    color: #333; /* Dark text for dropdown options readability */
+    border-left: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    background-color: rgba(255,255,255,0.8);
+    border-radius: 4px;
+}
+
+button {
+    background: linear-gradient(135deg, #ff00cc 0%, #3333ff 100%);
+    border: none;
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Task List */
+.task-list {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.task-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.task-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.task-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #3333ff;
+}
+
+.task-text {
+    font-size: 1.1rem;
+}
+
+.task-category {
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 10px;
+}
+
+.completed-task .task-text {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.delete-btn {
+    background: transparent;
+    color: #ff4d4d;
+    padding: 5px;
+    font-size: 0.9rem;
+}
+
+.delete-btn:hover {
+    background: rgba(255, 0, 0, 0.1);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Analyze Button */
+.analyze-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    background: linear-gradient(90deg, #00ffcc 0%, #3333ff 100%);
+    margin-bottom: 1rem;
+}
+
+/* Advisor Section */
+.advisor-section {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.5s ease;
+}
+
+.advisor-section.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
+}
+
+.result-card {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stars-container {
+    font-size: 2rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.advice-list {
+    text-align: left;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+
+.advice-item {
+    margin-bottom: 0.8rem;
+    padding: 0.5rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
+    display: flex;
+    align-items: start;
+    gap: 8px;
+}
+
+.advice-icon {
+    color: #00ffcc;
+    margin-top: 3px;
+}
+
+.motivational-message {
+    font-style: italic;
+    margin-top: 1.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    position: relative;
+    padding: 0 1rem;
+}
+
+.card-quote-right {
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .glass-container {
+        width: 100%;
+        border-radius: 0;
+        min-height: 100vh;
+        border: none;
+    }
+}
